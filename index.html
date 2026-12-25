@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zakat Calculator — gold and silver nisab</title>
+<meta name="description" content="Work out zakat on cash, gold, silver, investments and business stock, minus debts due, against the gold or silver nisab. Any currency, offline, private.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Zakat Calculator</h1><p>Zakat on wealth at 2.5%, checked against the nisab</p></header>
+<main>
+<section class="card">
+  <h2>Prices today</h2>
+  <div class="row">
+    <label class="field">Currency<select id="cur"><option value="OMR" data-d="3">OMR</option><option value="AED" data-d="2">AED</option><option value="SAR" data-d="2">SAR</option><option value="QAR" data-d="2">QAR</option><option value="BHD" data-d="3">BHD</option><option value="KWD" data-d="3">KWD</option><option value="INR" data-d="2">INR</option><option value="USD" data-d="2">USD</option></select></label>
+    <label class="field">Gold price per gram (24k)<input id="goldPrice" type="number" min="0" step="any"></label>
+    <label class="field">Silver price per gram<input id="silverPrice" type="number" min="0" step="any"></label>
+  </div>
+  <div class="row">
+    <label class="field">Nisab based on<select id="nisabBasis"><option value="silver">Silver (595 g)</option><option value="gold">Gold (85 g)</option></select></label>
+    <label class="field">Weights<select id="weights"><option value="modern">85 g gold / 595 g silver</option><option value="classic">87.48 g gold / 612.36 g silver</option></select></label>
+  </div>
+  <p class="note">Check today's prices with your local gold market or bank. Many scholars recommend the silver nisab because it is lower and more people qualify; follow the view you trust.</p>
+</section>
+<section class="card">
+  <h2>What you own (held for one lunar year)</h2>
+  <div class="row">
+    <label class="field">Cash in hand<input id="cash" type="number" min="0" step="any"></label>
+    <label class="field">Bank balances<input id="bank" type="number" min="0" step="any"></label>
+    <label class="field">Gold (grams)<input id="goldGrams" type="number" min="0" step="any"></label>
+    <label class="field">Gold karat<select id="goldKarat"><option>24</option><option selected>22</option><option>21</option><option>18</option></select></label>
+    <label class="field">Silver (grams)<input id="silverGrams" type="number" min="0" step="any"></label>
+    <label class="field">Shares and funds (market value)<input id="investments" type="number" min="0" step="any"></label>
+    <label class="field">Business stock (sale value)<input id="inventory" type="number" min="0" step="any"></label>
+    <label class="field">Money owed to you (likely to be paid)<input id="receivables" type="number" min="0" step="any"></label>
+    <label class="field">Other zakatable assets<input id="otherAssets" type="number" min="0" step="any"></label>
+  </div>
+  <h2>Deduct</h2>
+  <label class="field">Debts and bills due now<input id="debts" type="number" min="0" step="any"></label>
+</section>
+<section class="card" aria-live="polite">
+  <p id="status"></p>
+  <p class="big" id="zakat"></p>
+  <table><tbody id="breakdown"></tbody></table>
+  <div class="row"><button type="button" class="primary" onclick="print()">Print</button><button type="button" id="reset">Clear</button></div>
+</section>
+<section class="card note">
+  <p>Your home, car, furniture and personal-use items are not counted. Opinions differ on jewellery worn regularly, pension funds and long-term debts. This tool does the arithmetic; please ask a scholar you trust for rulings on your situation.</p>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/zakat-calculator">Source on GitHub</a> · MIT</footer>
+<script src="zakat.js"></script><script src="app.js"></script>
+</body></html>

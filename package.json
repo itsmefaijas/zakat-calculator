@@ -1,0 +1,1 @@
+{ "name": "zakat-calculator", "version": "1.0.0", "private": true, "description": "Offline zakat calculator with gold and silver nisab", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }
