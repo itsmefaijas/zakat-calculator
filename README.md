@@ -10,7 +10,12 @@ Work out zakat on your wealth at 2.5%, checked against the gold or silver nisab,
 - Cash, bank, gold by karat (24, 22, 21, 18), silver, shares, business stock, money owed to you, other assets
 - Deducts debts and bills due now
 - OMR, AED, SAR, QAR, BHD, KWD, INR, USD with the right decimals
-- Breakdown table and print layout; saved on your device
+- Prices per gram, tola, troy ounce or kilo
+- Add several gold pieces, each with its own karat
+- Shows the other nisab for comparison
+- Your zakat date: next date about one lunar year later, with a calendar reminder (.ics)
+- Zakat given: log payments, see what is left to give, download CSV
+- Copy a summary, breakdown table and print layout; saved on your device
 
 ## Use it in code
 

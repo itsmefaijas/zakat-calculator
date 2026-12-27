@@ -96,3 +96,8 @@ footer a{color:var(--blue);font-weight:600}
 .big{font-size:2rem;font-weight:800;margin:.3rem 0}
 table{width:100%;border-collapse:collapse}td{padding:.3rem;border-bottom:1px solid rgba(127,127,127,.25)}td.num{text-align:right;font-variant-numeric:tabular-nums}
 .due{color:#1E9FE6}
+
+/* v3 features */
+.gold-item { display: flex; gap: .5rem; margin: .35rem 0; }
+.gold-item input { flex: 1; min-width: 0; }
+#payments td { padding: .35rem .5rem; border-bottom: 1px solid var(--line); }

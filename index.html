@@ -19,8 +19,9 @@
   <h2>Prices today</h2>
   <div class="row">
     <label class="field">Currency<select id="cur"><option value="OMR" data-d="3">OMR</option><option value="AED" data-d="2">AED</option><option value="SAR" data-d="2">SAR</option><option value="QAR" data-d="2">QAR</option><option value="BHD" data-d="3">BHD</option><option value="KWD" data-d="3">KWD</option><option value="INR" data-d="2">INR</option><option value="USD" data-d="2">USD</option></select></label>
-    <label class="field">Gold price per gram (24k)<input id="goldPrice" type="number" min="0" step="any"></label>
-    <label class="field">Silver price per gram<input id="silverPrice" type="number" min="0" step="any"></label>
+    <label class="field">Price unit<select id="unit"><option value="gram">Per gram</option><option value="tola">Per tola (11.66 g)</option><option value="ounce">Per troy ounce</option><option value="kilo">Per kilo</option></select></label>
+    <label class="field">Gold price (24k)<input id="goldPrice" type="number" min="0" step="any"></label>
+    <label class="field">Silver price<input id="silverPrice" type="number" min="0" step="any"></label>
   </div>
   <div class="row">
     <label class="field">Nisab based on<select id="nisabBasis"><option value="silver">Silver (595 g)</option><option value="gold">Gold (85 g)</option></select></label>
@@ -35,6 +36,7 @@
     <label class="field">Bank balances<input id="bank" type="number" min="0" step="any"></label>
     <label class="field">Gold (grams)<input id="goldGrams" type="number" min="0" step="any"></label>
     <label class="field">Gold karat<select id="goldKarat"><option>24</option><option selected>22</option><option>21</option><option>18</option></select></label>
+    <div class="field"><span>More gold pieces</span><div id="goldItems"></div><button type="button" id="addGold">Add gold piece</button></div>
     <label class="field">Silver (grams)<input id="silverGrams" type="number" min="0" step="any"></label>
     <label class="field">Shares and funds (market value)<input id="investments" type="number" min="0" step="any"></label>
     <label class="field">Business stock (sale value)<input id="inventory" type="number" min="0" step="any"></label>
@@ -48,7 +50,28 @@
   <p id="status"></p>
   <p class="big" id="zakat"></p>
   <table><tbody id="breakdown"></tbody></table>
-  <div class="row"><button type="button" class="primary" onclick="print()">Print</button><button type="button" id="reset">Clear</button></div>
+  <p class="note" id="otherNote"></p>
+  <div class="row"><button type="button" class="primary" onclick="print()">Print</button><button type="button" id="copy">Copy summary</button><button type="button" id="reset">Clear</button></div>
+</section>
+<section class="card">
+  <h2>Your zakat date</h2>
+  <div class="row">
+    <label class="field">Date you last worked out zakat (or when your wealth first reached nisab)<input id="hawl" type="date"></label>
+  </div>
+  <p id="nextDate"></p>
+  <div class="row"><button type="button" id="ics">Add reminder to calendar</button></div>
+  <p class="note">The next date is about one lunar year (354 days) later. Check it against the Hijri calendar you follow.</p>
+</section>
+<section class="card">
+  <h2>Zakat given</h2>
+  <div class="row">
+    <label class="field">To<input id="payTo" type="text" placeholder="Charity or person"></label>
+    <label class="field">Amount<input id="payAmt" type="number" min="0" step="any"></label>
+    <label class="field">Date<input id="payDate" type="date"></label>
+  </div>
+  <div class="row"><button type="button" class="primary" id="addPay">Add payment</button><button type="button" id="payCsv">Download CSV</button></div>
+  <p id="payStatus"></p>
+  <table><tbody id="payments"></tbody></table>
 </section>
 <section class="card note">
   <p>Your home, car, furniture and personal-use items are not counted. Opinions differ on jewellery worn regularly, pension funds and long-term debts. This tool does the arithmetic; please ask a scholar you trust for rulings on your situation.</p>
