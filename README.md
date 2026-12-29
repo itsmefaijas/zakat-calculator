@@ -9,7 +9,7 @@ Work out zakat on your wealth at 2.5%, checked against the gold or silver nisab,
 - Nisab by silver (595 g) or gold (85 g), or the older 612.36 g / 87.48 g weights
 - Cash, bank, gold by karat (24, 22, 21, 18), silver, shares, business stock, money owed to you, other assets
 - Deducts debts and bills due now
-- OMR, AED, SAR, QAR, BHD, KWD, INR, USD with the right decimals
+- RO (Omani rial), AED, SAR, QAR, BHD, KWD, USD with the right decimals
 - Prices per gram, tola, troy ounce or kilo
 - Add several gold pieces, each with its own karat
 - Shows the other nisab for comparison

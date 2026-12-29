@@ -5,9 +5,10 @@
   var clearable = ['cash', 'bank', 'goldGrams', 'silverGrams', 'investments', 'inventory', 'receivables', 'otherAssets', 'debts'];
   var s = {};
   try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); ids.forEach(function (k) { if (s[k] != null) $(k).value = s[k]; }); } catch (e) {}
+  if ($('cur').selectedIndex < 0) $('cur').value = 'AED'; // the rupee is no longer offered: saved values open in AED
   var gold = Array.isArray(s.goldItems) ? s.goldItems : [], pays = Array.isArray(s.payments) ? s.payments : [], last = null;
   function dec() { return Number($('cur').selectedOptions[0].dataset.d); }
-  function money(v) { var d = dec(); return $('cur').value + ' ' + Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function money(v) { var d = dec(); return ($('cur').value === 'OMR' ? 'RO' : $('cur').value) + ' ' + Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }); }
   function el(tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
   function save() { var st = { goldItems: gold, payments: pays }; ids.forEach(function (k) { st[k] = $(k).value; }); try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 
