@@ -35,4 +35,4 @@ Scholars differ on details such as jewellery in regular use, pensions and long-t
 
 ## License
 
-MIT © Faijas Thacharakkal
+MIT © Faijas · AutoTechServe
